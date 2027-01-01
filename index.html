@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-Hans" data-look="0">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f8f2">
+<meta name="author" content="ETHER">
+<meta name="description" content="初音未来同人 3D 试装间。试穿五套衣装，搭配发型、饰品和颜色，翻阅中英文制作手记。">
+<meta property="og:title" content="初音未来 · 互动试装间 | ETHER">
+<meta property="og:description" content="五套衣装，二十次迭代。一间能动、能换装的 3D 试装间。">
+<meta property="og:image" content="https://etherbi676-beep.github.io/miku-interactive-wardrobe/hero0.webp">
+<link rel="icon" href="./mark.svg">
+<link rel="stylesheet" href="./home.css">
+<link rel="preload" href="./hero0.webp" as="image">
+<link rel="alternate" hreflang="en" href="./index.html?lang=en">
+<title>初音未来 · 互动试装间 | ETHER</title>
+</head>
+<body>
+<svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="arr" viewBox="0 0 28 28"><path d="M4 14h19m-8-8 8 8-8 8"/></symbol>
+ <symbol id="out" viewBox="0 0 28 28"><path d="M6 22 22 6M7 6h15v15"/></symbol>
+ <symbol id="star" viewBox="0 0 40 40"><path d="M20 0C22 14 26 18 40 20 26 22 22 26 20 40 18 26 14 22 0 20 14 18 18 14 20 0Z" stroke="none" fill="currentColor"/></symbol>
+ <symbol id="book" viewBox="0 0 28 28"><path d="M3 6q5-2 11 1 6-3 11-1v16q-5-2-11 1-6-3-11-1V6Zm11 1v16"/></symbol>
+</svg>
+<header class="wrap">
+ <a href="./" class="logo"><img width="39" height="39" src="./mark.svg" alt=""><span>ETHER<small>MIKU WARDROBE</small></span></a>
+ <nav>
+  <a class="journal-link" href="./journal.html" data-en="Journal">迭代回顾</a>
+  <a href="./workflow.html" data-en="Modeling notes · 中文">建模总结</a>
+  <a href="https://github.com/etherbi676-beep/miku-interactive-wardrobe" class="git">GitHub <svg><use href="#out"/></svg></a>
+  <a id="language" href="?lang=en" hreflang="en"><span>中</span><em>/</em><span>EN</span></a>
+ </nav>
+</header>
+<main class="wrap">
+ <section class="stage">
+  <div class="intro">
+   <div class="eyebrow"><i></i> HATSUNE MIKU <span> / </span> 3D <span>·</span> FAN PROJECT</div>
+   <h1><span data-en="Hatsune Miku">初音未来</span><br><strong data-en="Interactive Wardrobe">互动试装间</strong><svg><use href="#star"/></svg></h1>
+   <p data-en="Pick a look, change her hair and try a new color. Tap Miku or the item in her hand to see how she responds.">从五套衣装里挑一套，换个发型，试试新配色。<br>轻点她或手里的小物件，看看她会怎么回应。</p>
+   <div class="actions">
+    <a class="enter" id="play" href="./wardrobe.html#dress"><span data-en="Open wardrobe">进入试装间</span><svg><use href="#arr"/></svg></a>
+    <a class="journal-link secondary" href="./journal.html"><svg><use href="#book"/></svg><span data-en="Read the journal">看迭代回顾</span></a>
+   </div>
+   <small class="hint"><span data-en="First visit ≈ 46 MB">首次加载约 46 MB</span><i></i><span data-en="WebGL 2 required">需支持 WebGL 2</span></small>
+  </div>
+  <div class="photo" aria-label="衣装预览" tabindex="0">
+    <div class="paper" aria-hidden="true"><div class="grid"></div><div class="disc"></div><b>01</b><svg class="glint"><use href="#star"/></svg><svg class="glint small"><use href="#star"/></svg></div>
+    <img class="model" width="1060" height="1320" alt="初音未来身穿演出服，手持话筒" fetchpriority="high" src="./hero0.webp" draggable="false">
+    <span class="side">MIKU&nbsp; / &nbsp; 01 — 05</span>
+    <div class="slide">
+     <div class="pair" aria-live="polite"><small id="looknum">LOOK 01 / 05</small><b id="look">演出服</b></div>
+     <div class="arrows"><button id="left" aria-label="上一套"><svg><use href="#arr"/></svg></button><button id="right" aria-label="下一套"><svg><use href="#arr"/></svg></button></div>
+    </div>
+  </div>
+  <div class="looks" role="group" aria-label="选择套装">
+   <button data-id="dress" aria-pressed="true"><img src="./studio-dress.webp" alt=""><span>演出服</span></button>
+   <button data-id="shrine" aria-pressed="false"><img src="./studio-shrine.webp" alt=""><span>朱绳红梅</span></button>
+   <button data-id="inari" aria-pressed="false"><img src="./studio-inari.webp" alt=""><span>稻荷铃祭</span></button>
+   <button data-id="cafe" aria-pressed="false"><img src="./studio-cafe.webp" alt=""><span>蜜栗茶会</span></button>
+   <button data-id="practice" aria-pressed="false"><img src="./studio-practice.webp" alt=""><span>练习服</span></button>
+  </div>
+ </section>
+ <section id="reading">
+  <div class="feature">
+    <div class="eyebrow"><i></i> MODEL JOURNAL　/　01 — 20</div>
+    <h2 data-en="From the first build to the twentieth">从第一版到第二十版</h2>
+    <p data-en="How did the ponytail take shape? Why did a bow change the sleeves? Revisit 145 decisions, from the first mesh to the finishing touches.">双马尾的发根怎么收？鞠躬时，袖子为什么会折成尖角？沿着 145 条记录，看看最初的底模怎样变成一间能玩的试装间。</p>
+    <div class="links"><a href="./journal.html" lang="zh-Hans">中文回顾 <svg><use href="#arr"/></svg></a><a href="./journal-en.html" lang="en">English journal <svg><use href="#arr"/></svg></a></div>
+  </div>
+  <div class="feature">
+    <div class="eyebrow"><i></i> BUILD NOTES　/　TRIPO + BLENDER</div>
+    <h2 data-en="How we built the character">下一个角色怎么建？</h2>
+    <p data-en="Start with a full figure, then build the parts that need more detail. A practical guide to reshaping the face, fitting clothes and testing movement.">先做整体底模，再拆件补细节。哪些头发和衣料可以沿用，哪些地方要自己布线？从脸颊的弧度讲到能弯曲的手肘。</p>
+    <div class="links"><a href="./workflow.html"><span data-en="Modeling notes in Chinese">阅读建模总结</span> <svg><use href="#arr"/></svg></a></div>
+  </div>
+ </section>
+</main>
+<footer class="wrap">
+ <div><strong>ETHER</strong><span data-en="Unofficial noncommercial fan work">非官方同人作品 · 仅限非商业用途</span></div>
+ <div><a href="https://piapro.net/intl/en_for_creators.html">Hatsune Miku © Crypton Future Media, Inc. 2007</a><span data-en="Illustration adapted under">原角色插画许可</span> <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a></div>
+ <div><a href="https://github.com/etherbi676-beep/miku-interactive-wardrobe/blob/main/LICENSE" data-en="Code license">代码许可</a> <a href="./THIRD-PARTY.txt" data-en="Credits">素材与依赖署名</a></div>
+</footer>
+<script src="./home.js"></script>
+</body></html>
