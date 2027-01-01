@@ -14,7 +14,7 @@
 <link rel="preload" href="./hero0.webp" as="image">
 <link rel="alternate" hreflang="en" href="./index.html?lang=en">
 <title>初音未来 · 互动试装间 | ETHER</title>
-</head>
+<link rel="stylesheet" href="./quality.css?v=253"></head>
 <body>
 <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
  <symbol id="arr" viewBox="0 0 28 28"><path d="M4 14h19m-8-8 8 8-8 8"/></symbol>
@@ -37,11 +37,12 @@
    <div class="eyebrow"><i></i> HATSUNE MIKU <span> / </span> 3D <span>·</span> FAN PROJECT</div>
    <h1><span data-en="Hatsune Miku">初音未来</span><br><strong data-en="Interactive Wardrobe">互动试装间</strong><svg><use href="#star"/></svg></h1>
    <p data-en="Pick a look, change her hair and try a new color. Tap Miku or the item in her hand to see how she responds.">从五套衣装里挑一套，换个发型，试试新配色。<br>轻点她或手里的小物件，看看她会怎么回应。</p>
+   <div class="choose-detail"><span data-en="Model detail">模型精度</span><div class="model-switch" role="group" aria-label="模型精度"><button type="button" data-model="hd"><span data-en="HD">高清</span><small>300 MB</small></button><button type="button" data-model="lite"><span data-en="Lite">流畅</span><small>46 MB</small></button></div></div>
    <div class="actions">
     <a class="enter" id="play" href="./wardrobe.html#dress"><span data-en="Open wardrobe">进入试装间</span><svg><use href="#arr"/></svg></a>
     <a class="journal-link secondary" href="./journal.html"><svg><use href="#book"/></svg><span data-en="Read the journal">看迭代回顾</span></a>
    </div>
-   <small class="hint"><span data-en="First visit ≈ 46 MB">首次加载约 46 MB</span><i></i><span data-en="WebGL 2 required">需支持 WebGL 2</span></small>
+   <small class="hint"><span id="modeHint" aria-live="polite">按设备选择精度</span><i></i><span data-en="WebGL 2 required">需支持 WebGL 2</span></small>
   </div>
   <div class="photo" aria-label="衣装预览" tabindex="0">
     <div class="paper" aria-hidden="true"><div class="grid"></div><div class="disc"></div><b>01</b><svg class="glint"><use href="#star"/></svg><svg class="glint small"><use href="#star"/></svg></div>
@@ -80,5 +81,5 @@
  <div><a href="https://piapro.net/intl/en_for_creators.html">Hatsune Miku © Crypton Future Media, Inc. 2007</a><span data-en="Illustration adapted under">原角色插画许可</span> <a href="https://creativecommons.org/licenses/by-nc/3.0/">CC BY-NC 3.0</a></div>
  <div><a href="https://github.com/etherbi676-beep/miku-interactive-wardrobe/blob/main/LICENSE" data-en="Code license">代码许可</a> <a href="./THIRD-PARTY.txt" data-en="Credits">素材与依赖署名</a></div>
 </footer>
-<script src="./home.js"></script>
+<script type="module" src="./home.js?v=253"></script>
 </body></html>

@@ -1,0 +1,49 @@
+/* Model selection is separate from render sampling. */
+.model-switch{display:inline-flex;align-items:stretch;gap:3px;border-radius:13px;padding:4px;border:1px solid #cddedb;background:#fff9;color:#415c60;line-height:1.3}
+.model-switch button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:37px;padding:7px 14px;border:0;border-radius:9px;color:inherit;background:transparent;font-size:15px;font-weight:650;white-space:nowrap;cursor:pointer;touch-action:manipulation}
+.model-switch :is(button:focus-visible,button:hover){background:#dfefec;color:#174942}
+.model-switch button[aria-pressed=true]{background:#116763;color:#fff;box-shadow:0 2px 6px #08393325}
+.model-switch small{font:500 11px/1.15 system-ui,sans-serif;letter-spacing:0;opacity:.9}
+.model-switch button:focus-visible{outline:2px solid #d98349;outline-offset:2px}
+#loading .model-switch{margin:0 auto 19px;letter-spacing:0}
+#loading .arrival{max-height:98%;width:min(94vw,414px);margin:auto;padding:6px 12px}
+#loading .credit{margin-top:19px}
+#loading #progress{display:block;min-height:21px}
+#loading .streamLine{width:min(76vw,303px)}
+#loading .loading-advice{color:#65534d;font:12px/1.6 'Microsoft YaHei',sans-serif;letter-spacing:.03em;margin:7px 0}
+#loading b{margin:4px 0 13px}
+#loading:before{display:none}
+#shell #tab-light .model-switch{display:flex;width:100%}
+#shell #tab-light .model-switch button{flex:1 1 0;padding:8px 4px;min-width:0;font-size:14px}
+#shell #tab-light .model-help{font-size:12px;line-height:1.6;color:#876657;margin:8px 0 0}
+#shell #tab-light .model-block{margin:0 0 12px;padding:0 0 16px}
+#shell .open-quality{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+#shell .open-quality span{font-size:12px}
+#shell footer #tag{letter-spacing:.04em}
+#loading #retryRoom:not([hidden]){display:inline-flex;margin:8px auto}
+@media(max-width:460px){
+ .model-switch button{font-size:14px;gap:5px;padding:6px 10px}.model-switch small{font-size:11px}
+ #loading .model-switch{margin-bottom:15px}
+}
+@media(max-height:490px){
+ #loading b{font-size:22px;margin:3px 0 5px}#loading .topmark{display:none}#loading .model-switch{margin-bottom:9px}#loading .loading-advice{display:none}
+}
+
+/* On the cover, previewing another outfit keeps the selected level. */
+.choose-detail{display:flex;align-items:center;gap:15px;margin-top:24px}
+.choose-detail>span{font-size:14px;color:var(--muted);font-weight:600}
+.choose-detail .model-switch{background:#fff9;border-color:var(--line)}
+.choose-detail .model-switch button[aria-pressed=true]{background:var(--a)}
+.intro .actions{margin:19px 0 13px}
+@media(max-width:1080px){
+ .choose-detail{gap:9px}.choose-detail .model-switch button{padding:7px 9px;gap:4px;font-size:14px}
+}
+@media(max-width:830px){
+ .choose-detail{margin-top:15px}.intro .actions{margin:14px 0 9px}.choose-detail .model-switch button{min-height:33px}
+ .choose-detail>span{font-size:13px}
+}
+@media(max-width:400px){
+ .choose-detail{gap:6px}.choose-detail .model-switch button{padding-inline:8px}.choose-detail .model-switch small{font-size:10px}
+}
+@media(max-width:350px){.choose-detail>span{display:none}.choose-detail .model-switch{flex:1}.choose-detail .model-switch button{flex:1}}
+
