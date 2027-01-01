@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-CN"><head><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 40 40%27%3E%3Crect width=%2740%27 height=%2740%27 rx=%279%27 fill=%27%23152835%27/%3E%3Cpath d=%27M6 29l7-18 7 16 7-16 7 18%27 fill=%27none%27 stroke=%27%234ae3d5%27 stroke-width=%273%27/%3E%3C/svg%3E"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
 <link rel="modulepreload" href="./vendor.js">
-<link rel="modulepreload" href="./room.js">
+<link rel="modulepreload" href="./room.js?v=253">
 <link rel="modulepreload" href="./cel.js">
 <link rel="modulepreload" href="./studio.js">
-<link rel="modulepreload" href="./loader.js">
+<link rel="modulepreload" href="./loader.js?v=253">
 <meta name="color-scheme" content="light"><title>初音未来 · 互动试装间 | ETHER</title><meta name="version" content="248">
 <style>
 *{box-sizing:border-box}
@@ -410,7 +410,7 @@ html,body{background:#f0e9ed}html[data-host=toy] body{background:linear-gradient
 @media(max-width:365px){.identity small{font-size:7px;letter-spacing:0}}
 
 
-</style><style>#loading .credit{line-height:1.6}#loading .arrival{padding:0 13px}#loading #progress{font-size:13px;letter-spacing:0}a.identity{color:inherit;text-decoration:none;pointer-events:auto}a.identity:hover b{text-decoration:underline;text-underline-offset:4px}</style></head>
+</style><style>#loading .credit{line-height:1.6}#loading .arrival{padding:0 13px}#loading #progress{font-size:13px;letter-spacing:0}a.identity{color:inherit;text-decoration:none;pointer-events:auto}a.identity:hover b{text-decoration:underline;text-underline-offset:4px}</style><link rel="stylesheet" href="./quality.css?v=253"></head>
 <body>
 <div id="shell">
 <main id="stage"><audio hidden id="sound245" preload="none" playsinline></audio>
@@ -437,7 +437,7 @@ html,body{background:#f0e9ed}html[data-host=toy] body{background:linear-gradient
  </div>
  <button id="return" class="ico glass" data-icon="shrink" title="显示界面 · H"></button>
  <div id="notice" role="status"></div>
- <div id="loading"><div class="arrival"><div class="topmark">E T H E R　 /　 M I K U</div><b>互动试装间</b><div class="streamLine"><i id="progressLine"></i></div><span class="loader" hidden></span><span id="progress" role="status">正在准备试装间 · 首次约 46 MB</span><button hidden id="retryRoom" type="button">重新载入</button><div class="credit">非官方同人作品 · 仅限非商业用途<br>Hatsune Miku © Crypton Future Media, INC. 2007<br>改编自官方角色插画 · CC BY-NC 3.0</div></div></div>
+ <div id="loading"><div class="arrival"><div class="topmark">E T H E R　 /　 M I K U</div><b>互动试装间</b><div class="model-switch" role="group" aria-label="模型精度"><button type="button" data-model="hd"><span>高清</span><small>300 MB</small></button><button type="button" data-model="lite"><span>流畅</span><small>46 MB</small></button></div><div class="streamLine"><i id="progressLine"></i></div><span class="loader" hidden></span><span id="progress" role="status">正在准备试装间…</span><p class="loading-advice"></p><button hidden id="retryRoom" type="button">重新载入</button><div class="credit">非官方同人作品 · 仅限非商业用途<br>Hatsune Miku © Crypton Future Media, INC. 2007<br>改编自官方角色插画 · CC BY-NC 3.0</div></div></div>
 </main>
 <aside>
  <div class="header"><div><div class="kicker"><i></i> <span id="foxTag">05　/　蜜栗茶会</span></div><h1>蜜栗茶会</h1></div><button id="reset" title="恢复默认服装、发型和动作">恢复默认</button></div>
@@ -511,7 +511,7 @@ html,body{background:#f0e9ed}html[data-host=toy] body{background:linear-gradient
   <p class="detail">左手打招呼，右手猜星星。点猫耳或尾巴试试喵喵爪。<br>穿演出服、拿起话筒，连续点话筒四次即可演唱。<br>去「动作」可给其他造型试播合掌、悄悄话和赌气。</p>
  </section>
 </article>
-<article id="tab-light" hidden><section class="light246"><h2>渲染风格</h2><div class="looks246"><button type="button" data-lit="cel"><img alt="" src="./studio-cel.webp"><span>舞台光</span></button><button type="button" data-lit="ink"><img alt="" src="./studio-ink.webp"><span>赛璐璐</span></button><button type="button" data-lit="pearl"><img alt="" src="./studio-pearl.webp"><span>柔光逆光</span></button></div><p class="detail lookinfo246" id="info246" aria-live="polite"></p></section><section class="pref242">
+<article id="tab-light" hidden><section class="model-block"><h2>模型精度</h2><div class="model-switch" role="group" aria-label="模型精度"><button type="button" data-model="hd"><span>高清</span><small>300 MB</small></button><button type="button" data-model="lite"><span>流畅</span><small>46 MB</small></button></div><p class="model-help">高清保留第 20 版的原始网格和贴图，流畅更省内存。切换后会重新载入，保留衣装、发型、配饰和发色。</p></section><section class="light246"><h2>渲染风格</h2><div class="looks246"><button type="button" data-lit="cel"><img alt="" src="./studio-cel.webp"><span>舞台光</span></button><button type="button" data-lit="ink"><img alt="" src="./studio-ink.webp"><span>赛璐璐</span></button><button type="button" data-lit="pearl"><img alt="" src="./studio-pearl.webp"><span>柔光逆光</span></button></div><p class="detail lookinfo246" id="info246" aria-live="polite"></p></section><section class="pref242">
  <h2>互动</h2>
  <button id="tapSwitch247" role="switch" aria-checked="true" type="button"><span>点触音效</span><i aria-hidden="true"></i></button>
  <button id="openSwitch242" role="switch" aria-checked="true" type="button"><span>登场动画</span><i aria-hidden="true"></i></button>
@@ -530,5 +530,5 @@ html,body{background:#f0e9ed}html[data-host=toy] body{background:linear-gradient
 </div>
 <img hidden id="quietRose" alt="" src="./studio-rose.png">
 
-<script type="module" src="./room.js"></script>
+<script type="module" src="./room.js?v=253"></script>
 </body></html>

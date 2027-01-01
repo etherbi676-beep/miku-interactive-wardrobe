@@ -1,7 +1,12 @@
 // Miku Interactive Wardrobe · ETHER · Noncommercial study and modification only. See LICENSE.
-import {openRoom,photo} from './loader.js';
+import {openRoom,openOriginal,photo,textureMime} from './loader.js?v=253';
+import {quality,isHD,inRoom,restoreChoice} from './quality.js';
+let snapshotLook=()=>null;
+inRoom(()=>snapshotLook());
+const advice=document.querySelector('#loading .loading-advice');
+if(advice)advice.textContent=isHD?'原始网格与贴图 · 内存不足时可切换流畅':'轻量网格与贴图 · 适合手机和日常试玩';
 import './viewport.js';
-const edition=await openRoom({"main": 13542478, "wardrobe": 16234494, "actions": 2553861, "extras": 5109563, "looks": 1650181, "Twin": 3366973, "Bob": 2444397});
+const edition=isHD?await openOriginal():await openRoom({"main": 13542478, "wardrobe": 16234494, "actions": 2553861, "extras": 5109563, "looks": 1650181, "Twin": 3366973, "Bob": 2444397});
 import {zeroTurn,rollCloth} from './hem_motion.js';
 import {turnResponse} from './turn-response.js';
 import {shrineHidden,dressing,bowMoving} from './ritual.js';
@@ -43,7 +48,7 @@ const poses={festival:'执扇定姿',offering:'展袖',rest:'放松站姿',A:'A 
 const defaults=()=>({hair:1,bare:false,loose:true,fox:true,fan:true,weave:false,cafeTrim:true,cheekInk:true,placeNew:true,Audio:false,outfit:location.hash==='#inari'?'inari':location.hash==='#shrine'?'shrine':'cafe',Ears:false,Tail:false,Bands:false,Ume:false,
  jewelry:{cafe:{Ume:false,Audio:false,Bands:false,Ears:false},inari:{Ume:false,Audio:false,Bands:false,Ears:false},shrine:{Ume:true,Audio:false,Bands:false,Ears:false},standard:{Ume:false,Audio:true,Bands:true,Ears:false}},
  take:'idle',face:'auto',weight:1,naga:false,
- blend:{brows:['happy',.65],eyes:['winkLeft',1],mouth:['smile',.92]},view:'full',spin:false,speed:1,play:false,tone:'plum',lit:'cel',angle:-29,springs:true,hq:false,alpha:false,loop:true});
+ blend:{brows:['happy',.65],eyes:['winkLeft',1],mouth:['smile',.92]},view:'full',spin:false,speed:1,play:false,tone:'plum',lit:'cel',angle:-29,springs:true,hq:isHD,alpha:false,loop:true});
 let touch,state=defaults(),avatar,env,controls,clock,actor,clip,mixer,custom,archive,manifest,paint;
 let busy=false,seeking=false,dirty=true,last=performance.now(),autoTimer,expressionState=new Map(),dpr=1,free=false;
 const canvas=$('#model'),main=$('main');
@@ -106,7 +111,7 @@ function setupUI(){
 }
 // Optional lower texture budget. Keep the original UVs, geometry, controllers
 // and full-size sources untouched. Full quality stays the default.
-const lite246=matchMedia('(max-width:765px)').matches||/^(?:lite|[^/]+\/lite)$/.test(location.hash.slice(1));
+const lite246=!isHD && (matchMedia('(max-width:765px)').matches || /^(?:lite|[^/]+\/lite)$/.test(location.hash.slice(1)));
 const bitmaps246=new WeakMap();
 function maps246(image){
  if(!lite246||!image||typeof createImageBitmap!=='function')return Promise.resolve(image);
@@ -552,6 +557,17 @@ function setup245(){
  const name=location.hash.slice(1).split('/')[0],outfit=name==='neko'?'practice':name;
  applySet245(Object.hasOwn(presets245,outfit)?outfit:'cafe');
  palette245();
+ const saved=restoreChoice();
+ if(saved && saved.outfit===state.outfit && Number.isInteger(saved.cut) && saved.cut>=0 && saved.cut<6){
+  chooseCut245(saved.cut);
+  if(Array.isArray(saved.worn)) {
+   for(const k of wearable245)state[k]=allowed245(k)&&saved.worn.includes(k);
+  }
+  state.cafeTrim=!!(state.wheat||state.hat);
+  if(typeof saved.tint==='string')dye245(saved.tint,false);
+  if(lamps246.includes(saved.lit))state.lit=saved.lit;
+ }
+ snapshotLook=()=>({outfit:state.outfit,cut:cut245(),worn:wearable245.filter(k=>!!state[k]),tint:hex245,lit:state.lit});
 }
 
 const colours245=[
@@ -745,7 +761,7 @@ function drawControls(){
    avatar.scene.traverseVisible(o=>{if(o.isMesh){tri+=(o.geometry.index?.count||o.geometry.getAttribute('position').count)/3;mats.add(o.material)}});
    $('#details').textContent='当前可见 '+tri.toLocaleString('zh-CN')+' 个三角面，使用 '+mats.size+' 个材质。精细采样会增加显卡负载。';
    $('#foot').textContent='VRM 1.0　·　'+avatar.expressionManager.expressions.length+' 组表情';
-   $('#tag').textContent='ETHER';
+   $('#tag').textContent=(isHD?'高清':'流畅')+' · ETHER';
  }
  updateFestivalUI();updateTurntableUI();updateCafe();syncShelf();touch?.update();updatePosition();dirty=true
 }
@@ -1970,7 +1986,7 @@ async function addFestival(v,cut,load){
  const ids=cfg.bones.map(k=>local.get(k));
  const maps={};
  await Promise.all([...new Set(Object.values(cfg.maps))].map(async file=>{
-   const im=new Image(),url=URL.createObjectURL(new Blob([await load(file)],{type:'image/webp'}));
+   const bytes=await load(file),im=new Image(),url=URL.createObjectURL(new Blob([bytes],{type:textureMime(bytes)}));
    try{im.src=url;await im.decode()}finally{URL.revokeObjectURL(url)}
    const map=new T.Texture(await maps246(im));map.flipY=false;map.colorSpace=T.SRGBColorSpace;map.wrapS=map.wrapT=T.RepeatWrapping;map.needsUpdate=true;
    for(const [k,source] of Object.entries(cfg.maps))if(source===file)maps[k]=map
@@ -2788,7 +2804,7 @@ function syncShelf(){
  $('#takeMenu').options[0].textContent=$('#status').textContent;
  $('#tip').textContent='拖动旋转　·　滚轮缩放　·　右键平移　·　双击复位';
  syncParts245();
- $('#tag').textContent='ETHER';
+ $('#tag').textContent=(isHD?'高清':'流畅')+' · ETHER';
 }
 async function takeFromShelf(id){
  if(!id||id==='other')return;

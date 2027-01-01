@@ -1,5 +1,6 @@
 // Miku Interactive Wardrobe · ETHER. See LICENSE.
-'use strict';
+import {quality,paintChoice,setPreference} from './quality.js';
+let chosen=quality;
 const $ = s => document.querySelector(s);
 const options = Array.from(document.querySelectorAll('.looks button'));
 const english = new URLSearchParams(location.search).get('lang') === 'en';
@@ -28,7 +29,7 @@ function selectLook(n, update=true) {
   $('.paper b').textContent='0'+(n+1);
   $('#look').textContent=suits[n];
   $('#looknum').textContent='LOOK 0'+(n+1)+' / 05';
-  $('#play').href='./wardrobe.html#'+id;
+  $('#play').href='./wardrobe.html?quality='+chosen+'#'+id;
   portrait.alt=english?'Hatsune Miku, '+suits[n]+' · '+items[n]:'初音未来 · '+suits[n]+' · '+items[n];
   if(update||n){
     portrait.src='./hero'+n+'.webp';
@@ -37,7 +38,7 @@ function selectLook(n, update=true) {
     }
   }
   options.forEach((btn,k)=>btn.setAttribute('aria-pressed',String(n===k)));
-  $('#language').href=(english?'?lang=zh':'?lang=en')+'#'+id;
+  $('#language').href=(english?'?lang=zh':'?lang=en')+'&quality='+chosen+'#'+id;
   if(update)history.replaceState(null,'','#'+id);
 }
 options.forEach((btn,k)=>{
@@ -59,6 +60,26 @@ $('.photo').addEventListener('touchend',e=>{
   if(Math.abs(dx)>36&&Math.abs(dx)>Math.abs(dy)*1.2) selectLook(active+(dx>0?-1:1));
   touch=null;
 },{passive:true});
+function paintMode(mode,remember=false) {
+  chosen=mode;
+  paintChoice(mode);
+  if(remember){
+    const url=new URL(location.href);
+    url.searchParams.set('quality',mode);
+    history.replaceState(null,'',url.href);
+    setPreference(mode);
+  }
+  const high=mode==='hd';
+  $('#modeHint').textContent=english?(high?'Original meshes and textures':'Optimized for mobile'):(high?'原始网格与贴图':'轻量模型，适合手机');
+  if(active>=0){
+    const id=options[active].dataset.id;
+    $('#play').href='./wardrobe.html?quality='+mode+'#'+id;
+    $('#language').href=(english?'?lang=zh':'?lang=en')+'&quality='+mode+'#'+id;
+  }
+}
+if(english)$('.model-switch').ariaLabel='Model detail';
+document.querySelectorAll('[data-model]').forEach(b=>b.onclick=()=>paintMode(b.dataset.model,true));
+paintMode(chosen);
 function initial(){selectLook(Math.max(0,options.findIndex(o=>o.dataset.id===location.hash.slice(1))),false)}
 window.addEventListener('hashchange',initial);
 initial();
