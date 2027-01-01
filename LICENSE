@@ -1,0 +1,27 @@
+初音未来 · 互动试装间
+Miku Interactive Wardrobe
+Copyright © 2027 ETHER
+
+自有代码的非商业学习许可
+
+本许可只适用于 ETHER 在本项目中编写并有权许可的程序代码，包括前端界面、交互逻辑、动画控制和渲染逻辑。源代码公开可读，仅供非商业学习与修改。
+
+你可以免费阅读、下载、运行和研究这些代码，并为非商业学习和实验复制、修改代码。请保留 ETHER 署名和本许可说明。GitHub 上的查看和派生仓库功能依其平台条款使用。
+
+未经 ETHER 另行书面许可，不得将上述代码或其修改版用于商业目的，包括出售代码、集成到收费产品或用于付费开发。除此处明确授予的权限外，其他权利由权利人保留。
+
+此许可不包含角色及名称的相关权利，也不授予对模型、绑定数据、动作数据、贴图、图像、音频、回顾文章或其他非代码资源的再许可。随作品提供的运行数据用于体验本试装间，请勿单独提取、分发或出售。原作或第三方已经独立授予的权利不受本许可影响。
+
+第三方程序库依各自的许可使用。相关版权信息见 THIRD-PARTY.txt。本项目按现状提供，在法律允许的范围内不提供任何担保。
+
+Noncommercial learning license for original code
+
+This permission covers only original software code that ETHER has authority to license in this project, including the user interface, interactions, animation controllers and rendering logic. It is a source-available license for noncommercial study and modification.
+
+You may read, download, run, study, copy and modify that code free of charge for noncommercial learning and experimentation. Keep the attribution to ETHER and this notice with copies and changes. Viewing and forking on GitHub are subject to GitHub's terms.
+
+Commercial use of this code or modified versions, including selling the code, incorporating it into paid products, or using it in paid development, requires separate written permission from ETHER. All other rights are reserved.
+
+This grant excludes character and name rights and does not sublicense the models, rigging, motion data, textures, illustrations, audio, journal text or other non-code content. Runtime assets are provided for this experience. Please do not extract, redistribute or sell them separately. This notice does not affect any independent rights granted by other rights holders.
+
+Third-party software retains its own license terms as listed in THIRD-PARTY.txt. To the extent permitted by law, the project is provided as is, without warranty.
